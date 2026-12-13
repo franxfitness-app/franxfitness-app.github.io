@@ -1,4 +1,4 @@
-const CACHE='franx-pwa-v2.9.12.4-user-management';
+const CACHE='franx-pwa-v2.9.12.5-smart-start';
 const AUTH_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 const FILES=['./index.html','./manifest.json','./connect-config.js','./icon-192.png','./icon-512.png'];
 const shell=new URL('./index.html',self.registration.scope).href;
@@ -14,27 +14,29 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('franx-pwa-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();
 })()));
 async function cached(key){return (await caches.open(CACHE)).match(key)}
-async function network(request,key,allowStore){
+async function network(request,key,allowStore,event){
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),6000);
  try{
-  const response=await fetch(request);
+  const response=await fetch(request,{signal:controller.signal});
+  clearTimeout(timer);
   if(response.ok){
-   if(allowStore&&!response.redirected){try{await (await caches.open(CACHE)).put(key,response.clone())}catch(_){}}
+   if(allowStore&&!response.redirected){try{const clone=response.clone();event.waitUntil(caches.open(CACHE).then(c=>c.put(key,clone)).catch(()=>{}))}catch(_){}}
    return response;
   }
   if(response.status>=500)return (await cached(key))||response;
   return response;
- }catch(_){return (await cached(key))||Response.error()}
+ }catch(_){return (await cached(key))||Response.error()}finally{clearTimeout(timer)}
 }
 self.addEventListener('fetch',e=>{
  const r=e.request;if(r.method!=='GET')return;
- if(r.url===AUTH_LIB){e.respondWith(network(r,AUTH_LIB,true));return;}
+ if(r.url===AUTH_LIB){e.respondWith(network(r,AUTH_LIB,true,e));return;}
  const u=new URL(r.url);if(u.origin!==self.location.origin)return;
  const base=u.origin+u.pathname;
  if(r.mode==='navigate'&&(base===root||base===shell)){
   // OAuth and password-reset query strings are never stored. Leave the address intact for Supabase.
-  e.respondWith(network(r,shell,!u.search&&!u.hash));return;
+  e.respondWith(network(r,shell,!u.search&&!u.hash,e));return;
  }
- if(!u.search&&!u.hash&&assets.has(r.url))e.respondWith(network(r,r.url,true));
+ if(!u.search&&!u.hash&&assets.has(r.url))e.respondWith(network(r,r.url,true,e));
 });
 self.addEventListener('notificationclick',e=>{
  const n=e.notification;
