@@ -43,15 +43,16 @@
  const ua=navigator.userAgent||'';
  const ios=/iPad|iPhone|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
  const android=/Android/i.test(ua);
+ const mi=/MiuiBrowser|XiaoMi\/MiuiBrowser|MiBrowser/i.test(ua);
  const embedded=/Instagram|FBAN|FBAV|FB_IAB|Messenger|TikTok|Line\/|; wv\)/i.test(ua);
  const installed=()=>window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
  let deferred=null, confirmed=false;
  const appURL=new URL('./index.html',location.href).href;
  function guideForDevice(){
   let items=[];copy.hidden=true;
-  if(embedded){title.textContent='Abre el enlace en tu navegador';items=['Pulsa los tres puntos o el menú de compartir de esta ventana.',ios?'Elige Abrir en Safari.':'Elige Abrir en Chrome o en tu navegador habitual.','Si no aparece esa opción, copia el enlace y pégalo en el navegador. Después pulsa Instalar FRANXFITNESS.'];copy.hidden=false;}
+  if(embedded||mi){title.textContent='Abre el enlace en tu navegador';items=['Pulsa los tres puntos o el menú de compartir de esta ventana.',ios?'Elige Abrir en Safari.':'Elige Abrir en Google Chrome.','Si no aparece esa opción, copia el enlace y pégalo en el navegador. Después pulsa Instalar FRANXFITNESS.'];copy.hidden=false;}
   else if(ios){title.textContent='Instalar en iPhone o iPad';items=['Abre esta página en Safari.','Pulsa Compartir (el cuadrado con una flecha hacia arriba).','Elige Añadir a pantalla de inicio. Si no aparece, revisa las acciones del menú.','Activa Abrir como app web si aparece y pulsa Añadir.'];}
-  else if(android){title.textContent='Instalar en Android';items=['Abre esta página en Chrome.','Pulsa los tres puntos del navegador.','Elige Instalar aplicación o Añadir a pantalla de inicio y confirma.','Si no aparece la opción, puedes usar FRANXFITNESS desde el navegador. Si ya la instalaste, busca su icono.'];}
+  else if(android){copy.hidden=false;title.textContent='Instalar en Android';items=['Abre esta página en Chrome.','Pulsa los tres puntos del navegador.','Elige Instalar aplicación o Añadir a pantalla de inicio. Si hay dos opciones, elige Instalar.','Abre la app desde su icono del escritorio. Si ya está instalada, busca ese icono.'];}
   else{title.textContent='Instalación desde el navegador';items=['Busca el icono de instalación en la barra de direcciones o abre el menú del navegador.','Elige Instalar aplicación o Añadir a pantalla de inicio, si está disponible.','También puedes continuar desde el navegador.'];}
   steps.replaceChildren(...items.map(text=>{const li=document.createElement('li');li.textContent=text;return li}));guide.hidden=false;
  }
@@ -68,6 +69,7 @@
  });
  copy.addEventListener('click',async()=>{const url=new URL('./instalar.html',location.href).href;try{await navigator.clipboard.writeText(url);status.textContent='Enlace copiado. Pégalo en tu navegador.';}catch(_){status.textContent='Copia este enlace desde la barra de direcciones: '+url;}});
  if(installed()){location.replace(appURL);return;}
+ if(embedded||mi||ios)guideForDevice();
  if('serviceWorker' in navigator&&window.isSecureContext){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
 })();
 </script>
