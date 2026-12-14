@@ -1,4 +1,4 @@
-const CACHE='franx-pwa-v2.9.13.3-smart-strength-achievements';
+const CACHE='franx-pwa-v2.9.14-smart-motion-experience';
 const AUTH_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 const FILES=['./index.html','./manifest.json','./connect-config.js','./icon-192.png','./icon-512.png'];
 const shell=new URL('./index.html',self.registration.scope).href;
