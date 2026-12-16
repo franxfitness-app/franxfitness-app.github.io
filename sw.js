@@ -1,4 +1,4 @@
-const CACHE='franx-pwa-v2.9.17.1-smart-coach-mobile-fix';
+const CACHE='franx-pwa-v2.9.18-smart-intelligence';
 const AUTH_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 const FILES=['./index.html','./manifest.json','./connect-config.js','./icon-192.png','./icon-512.png'];
 const shell=new URL('./index.html',self.registration.scope).href;
@@ -44,7 +44,9 @@ self.addEventListener('notificationclick',e=>{
  n.close();e.waitUntil((async()=>{
   const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
   const target=windows.find(c=>{try{const u=new URL(c.url);return u.origin===self.location.origin&&(u.origin+u.pathname===root||u.origin+u.pathname===shell)}catch(_){return false}});
-  if(target)return target.focus();
-  return self.clients.openWindow(shell);
+  if(target){if(n.data?.ffPush){target.postMessage({type:'FF18_OPEN_NOTICES'});}return target.focus();}
+  return self.clients.openWindow(n.data?.ffPush?shell+'#ff18-notices':shell);
  })());
 });
+
+self.addEventListener('push',e=>{e.waitUntil((async()=>{let p={};try{p=e.data?.json()||{}}catch(_){};await self.registration.showNotification('FRANXFITNESS',{body:typeof p.body==='string'?p.body.slice(0,180):'Tienes un nuevo aviso.',icon:'./icon-192.png',tag:typeof p.tag==='string'?p.tag.slice(0,100):'ff18-notice',data:{ffNotice:true,ffPush:true}})})())});
