@@ -1611,14 +1611,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     x.setDate(x.getDate() - day);
     return dateKey(x);
   };
+  const getDb = () => { try { return typeof db !== 'undefined' ? db : (window.db || {}); } catch (_) { return window.db || {}; } };
   const done = h => Array.isArray(h?.sets) && h.sets.flat().some(s => s?.done);
-  const history = () => Array.isArray(window.db?.history) ? window.db.history : [];
+  const history = () => { const data = getDb(); return Array.isArray(data.history) ? data.history : []; };
   const state = () => {
     const start = monday();
     const rows = history().filter(h => done(h) && String(h.date || '').slice(0, 10) >= start && String(h.date || '').slice(0, 10) <= dateKey());
     const unique = new Map();
     rows.forEach(h => unique.set(String(h.id ?? `${h.date}-${h.name || h.planDay || unique.size}`), h));
-    const goal = Math.max(1, Number(window.db?.weeklyTrainingGoal || 4));
+    const goal = Math.max(1, Number(getDb().weeklyTrainingGoal || 4));
     return { week: [...unique.values()].length, goal, total: history().filter(done).length };
   };
   const laurels = '<span class="fftc-laurels" aria-hidden="true">❮</span><span class="fftc-crown">♛</span><span class="fftc-laurels right" aria-hidden="true">❯</span>';
