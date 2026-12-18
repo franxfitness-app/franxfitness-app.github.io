@@ -1,4 +1,4 @@
-const CACHE='franx-pwa-v2.9.18.5-smart-request-accept';
+const CACHE='franx-pwa-v2.9.21-inicio';
 const AUTH_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 const FILES=['./index.html','./manifest.json','./connect-config.js','./icon-192.png','./icon-512.png'];
 const shell=new URL('./index.html',self.registration.scope).href;
@@ -49,4 +49,13 @@ self.addEventListener('notificationclick',e=>{
  })());
 });
 
-self.addEventListener('push',e=>{e.waitUntil((async()=>{let p={};try{p=e.data?.json()||{}}catch(_){};await self.registration.showNotification('FRANXFITNESS',{body:typeof p.body==='string'?p.body.slice(0,180):'Tienes un nuevo aviso.',icon:'./icon-192.png',tag:typeof p.tag==='string'?p.tag.slice(0,100):'ff18-notice',data:{ffNotice:true,ffPush:true}})})())});
+self.addEventListener('push',e=>{e.waitUntil((async()=>{let p={};try{p=e.data?.json()||{}}catch(_){};if(p?.kind==='rest'){
+ const c=await caches.open('ff19-rest'),key=new URL('./ff19-current',self.registration.scope).href;
+ const r=await c.match(key);if(!r)return;
+ const v=await r.json();
+ if(!p.token||v.shown||p.token!==v.token||v.due!==p.due||Date.now()-p.due>45000)return;
+ await self.registration.showNotification('FRANXFITNESS',{body:'¡Descanso terminado! A por la siguiente serie.',tag:'ff-rest-timer',icon:'./icon-192.png',data:{ffWatch:true}});
+ const check=await c.match(key);if(check&&(await check.json()).token===p.token)await c.put(key,new Response(JSON.stringify({...v,shown:true})));
+ return;
+}
+await self.registration.showNotification('FRANXFITNESS',{body:typeof p.body==='string'?p.body.slice(0,180):'Tienes un nuevo aviso.',icon:'./icon-192.png',tag:typeof p.tag==='string'?p.tag.slice(0,100):'ff18-notice',data:{ffNotice:true,ffPush:true}})})())});
