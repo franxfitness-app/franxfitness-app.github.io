@@ -1,4 +1,4 @@
-const CACHE='franx-pwa-v2.9.50-nutricion';
+const CACHE='franx-pwa-v2.9.51-creatina';
 const AUTH_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 const FILES=['./index.html','./manifest.json','./connect-config.js','./icon-192.png','./icon-512.png'];
 const shell=new URL('./index.html',self.registration.scope).href;
@@ -55,7 +55,11 @@ async function ff34Receipt(kind){
   await c.put(new URL('./ff34-'+kind,self.registration.scope).href,new Response(String(Date.now())));
  }catch{}
 }
-self.addEventListener('push',e=>{e.waitUntil((async()=>{let p={};try{p=e.data?.json()||{}}catch(_){};if(p?.kind==='rest'){
+self.addEventListener('push',e=>{e.waitUntil((async()=>{let p={};try{p=e.data?.json()||{}}catch(_){};if(p?.kind==='creatine'){
+ await self.registration.showNotification('FRANXFITNESS',{body:'¿Ya has tomado tu creatina hoy? 💪',tag:'ff51-creatine',icon:'./icon-192.png',data:{ffNotice:true,ffPush:true}});
+ return;
+}
+if(p?.kind==='rest'){
  const c=await caches.open('ff19-rest'),key=new URL('./ff19-current',self.registration.scope).href;
  const r=await c.match(key);if(!r)return;
  const v=await r.json();

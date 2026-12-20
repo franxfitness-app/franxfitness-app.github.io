@@ -1,0 +1,32 @@
+import { createClient } from 'npm:@supabase/supabase-js@2';
+import webpush from 'npm:web-push@3.6.7';
+const env = (key: string) => Deno.env.get(key) || '';
+const allowed = (endpoint: string) => {
+ try { const u=new URL(endpoint);return u.protocol==='https:' && !u.username && !u.password && !u.port && (['fcm.googleapis.com','android.googleapis.com','updates.push.services.mozilla.com','web.push.apple.com'].includes(u.hostname)||/^[a-z0-9-]+\.push\.apple\.com$/.test(u.hostname)); } catch {return false;}
+};
+Deno.serve(async req => {
+ const secret=env('FF_PUSH_DISPATCH_SECRET');
+ if(req.method!=='POST'||!secret||req.headers.get('x-ff-dispatch')!==secret)return new Response('Unauthorized',{status:401});
+ const publicKey=env('FF_VAPID_PUBLIC'),privateKey=env('FF_VAPID_PRIVATE'),subject=env('FF_VAPID_SUBJECT');
+ if(!publicKey||!privateKey||!subject)return new Response('Missing VAPID configuration',{status:503});
+ const db=createClient(env('SUPABASE_URL'),env('SUPABASE_SERVICE_ROLE_KEY'),{auth:{persistSession:false,autoRefreshToken:false}});
+ try {webpush.setVapidDetails(subject,publicKey,privateKey);}catch{return new Response('Invalid VAPID configuration',{status:503});}
+ const input=await req.json().catch(()=>({}));
+ const rest=await db.rpc('ff19_claim_rest');
+ const {data:jobs,error}=input?.restOnly?{data:[],error:null}:await db.rpc('ff18_push_claim');
+ const daily=input?.restOnly?{data:[],error:null}:await db.rpc('ff51_claim');
+ let sent=0,failed=0,expired=0;
+ await Promise.all([...(rest.data||[]).map((j:any)=>({...j,kind:'rest'})),...(jobs||[]),...(daily.data||[]).map((j:any)=>({...j,kind:'creatine'}))].map(async (j:any)=>{
+  if(!allowed(j.endpoint)){await db.from('ff18_push_devices').delete().eq('id',j.device_id);return;}
+  // No names, photos, body measurements or other private details on lock screens.
+  const timer=j.kind==='rest';
+  if(timer && Date.now()-Date.parse(j.due_at)>30000)return;
+  const dailyPush=j.kind==='creatine';
+  const msg=JSON.stringify(dailyPush?{kind:'creatine'}:timer?{token:j.token,kind:'rest',due:Date.parse(j.due_at)}:{title:'FRANXFITNESS',body:j.kind==='test'?'Notificaciones push activas.':'Tienes una nueva revisión pendiente. Abre Avisos para consultarla.',tag:'ff18-'+j.event_id});
+  try {await webpush.sendNotification({endpoint:j.endpoint,keys:{p256dh:j.p256dh,auth:j.auth_key}},msg,{TTL:timer?20:dailyPush?900:3600,urgency:timer?'high':'normal',timeout:8000});
+   if(timer||dailyPush){sent++;return;}
+   const {error:e}=await db.from('ff18_push_jobs').update({delivered_at:new Date().toISOString()}).eq('id',j.job_id).eq('attempts',j.attempts);if(e)failed++;else sent++;
+  } catch(e:any) {if(e?.statusCode===404||e?.statusCode===410){await db.from('ff18_push_devices').delete().eq('id',j.device_id);expired++;}else failed++;}
+ }));
+ return Response.json({sent,failed,expired,creatineError:!!daily.error,restError:!!rest.error,queueError:!!error},{status:rest.error||error?503:200});
+});

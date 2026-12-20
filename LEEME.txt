@@ -1,0 +1,7 @@
+FRANXFITNESS 2.9.51 · Recordatorio opcional por dispositivo
+1. Guarda una copia de la función actual ff-push-dispatch y de index.html y sw.js. La función incluida parte de la versión con descansos y revisiones. Si has personalizado esa función, compara ambas antes de sustituirla.
+2. En Supabase > SQL Editor > nueva consulta, pega 01_CREATINA.sql completo y pulsa Run una vez. Requiere la instalación de push anterior. No modifica las claves ni los horarios del cron.
+3. En Edge Functions > ff-push-dispatch > Code > index.ts pega 02_FUNCION.txt completo y pulsa Deploy updates. Mantén los ajustes y secretos actuales. La función comprueba x-ff-dispatch. No subas los archivos de Supabase a GitHub.
+4. En GitHub sustituye solo index.html y sw.js. Cierra y abre la app una vez publicada.
+5. Avisos > Ajustes de avisos > Notificaciones push. Activa push si hace falta. Marca Recordatorio de creatina, elige una hora 3 minutos por delante y guarda. Vuelve a abrir Avisos para confirmar y bloquea la pantalla. Tras la prueba guarda tu hora habitual. Solo se intenta una vez al día por dispositivo, incluso si cambias la hora o el envío falla. Si cambias de zona horaria, vuelve a guardar. Para quitarlo, desmarca y guarda.
+El mensaje puede verse en la pantalla bloqueada. Requiere conexión y el cron ff18-push-dispatch activo cada minuto. El móvil puede retrasar o silenciar el aviso. Si no llega, revisa las invocaciones de ff-push-dispatch y el campo creatineError sin compartir secretos.
