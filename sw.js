@@ -1,4 +1,4 @@
-const CACHE='franx-pwa-v2.9.51-creatina';
+const CACHE='franx-pwa-v2.9.52-avisos';
 const AUTH_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 const FILES=['./index.html','./manifest.json','./connect-config.js','./icon-192.png','./icon-512.png'];
 const shell=new URL('./index.html',self.registration.scope).href;
