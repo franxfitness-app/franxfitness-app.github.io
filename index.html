@@ -3280,11 +3280,21 @@ function apply(){let enabled=true;try{enabled=JSON.parse(localStorage.getItem('f
 apply();reduced.addEventListener?.('change',apply);document.addEventListener('change',e=>{if(e.target.matches('[data-fx=motion]'))apply()});
 function ring(p,color,label){p=Math.max(0,Math.min(100,Number(p)||0));return `<svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="44" fill="none" stroke="#343842" stroke-width="8"/><circle class="fm-ring-fill" cx="55" cy="55" r="44" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} 100" transform="rotate(-90 55 55)"/><text x="55" y="60" text-anchor="middle" fill="#f5f2eb" font-size="21" font-weight="700">${label}</text></svg>`}
 const ff53Covers=[0,1,2,14,3,4,5,6,16,7,8,15,9,10,11,12,13];
+function ff60SmartState(){
+ const current=(new Date().getDay()+6)%7;
+ let next=null;
+ try{if(typeof ff55NextSession==='function')next=ff55NextSession()}catch{}
+ const rotation=!!next?.enabled&&Number.isInteger(next.next)&&!!plan[next.next];
+ const day=rotation?next.next:current;
+ const has=!!plan[day];
+ const done=has&&db.history.some(h=>h.date===today()&&h.day===day&&h.sets?.flat().some(s=>s?.done));
+ const draftActive=has&&!!(db.drafts?.[day]?.sessionClock||db.drafts?.[day]?.sets?.flat().some(s=>s?.done));
+ return {day,has,done,draftActive,rotation,position:rotation?(next.position||1):day+1,total:rotation?(next.total||plan.filter(Boolean).length):plan.filter(Boolean).length};
+}
 function ffTodayView() {
- const i=(new Date().getDay()+6)%7, d=schedule[i], row=plan[d], has=!!row;
+ const i=(new Date().getDay()+6)%7, smart=ff60SmartState(), d=smart.day, row=plan[d], has=smart.has;
  const name=has?String(ff254Name(d)).replace(/^día\s*\d+\s*[·:–-]\s*/i,''):(plan.length?'Descanso':'Tu rutina');
- const done=has&&db.history.some(h=>h.date===today()&&h.day===d&&h.sets?.flat().some(s=>s?.done));
- const draftActive=has&&!!(db.drafts?.[d]?.sessionClock||db.drafts?.[d]?.sets?.flat().some(s=>s?.done));
+ const done=smart.done, draftActive=smart.draftActive;
  const {count,total,goal}=window.ftCounts();
  const now=new Date(),dateIndex=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
  const pool=!has?[13,3,14,12]:
@@ -3299,7 +3309,7 @@ function ffTodayView() {
  let image=pool[(Math.floor((dateIndex+3)/7)+i)%pool.length];
  try{const saved=JSON.parse(localStorage.getItem('ffCover22'));if(saved?.key===photoKey&&Number.isInteger(saved.id)&&saved.id>=0&&ff53Covers.includes(saved.id))image=saved.id}catch{}
  if(ffTodayView.choice?.key===photoKey)image=ffTodayView.choice.id;
- const ff26Count=has?(db.drafts?.[d]?.sets?.filter(a=>a.length).length??ff26Plan(d)[1].length):0;const sub=has?'Día '+(d+1)+' · '+ff26Count+(ff26Count===1?' ejercicio':' ejercicios'):plan.length?'Hoy toca recuperar':'Sin sesiones asignadas';
+ const ff26Count=has?(db.drafts?.[d]?.sets?.filter(a=>a.length).length??ff26Plan(d)[1].length):0;const sub=has?(smart.rotation?'Siguiente sesión · '+smart.position+'/'+smart.total:'Día '+(d+1)+' · '+ff26Count+(ff26Count===1?' ejercicio':' ejercicios')):plan.length?'Hoy toca recuperar':'Sin sesiones asignadas';
  const action=!has?(plan.length?'Ver mis entrenos':'Elegir rutina'):draftActive?'Continuar entrenamiento':done?'Ver historial':'Empezar entrenamiento';
  return {image,photoKey,name,sub,action,day:has?d:null,count,total,goal,done,draftActive};
 }
@@ -3314,7 +3324,7 @@ function dashboard(){
  if(box?.dataset.key===key)return;
  if(!box){box=document.createElement('div');box.id='ffToday';host.prepend(box)}
  const link=(k,t,s,extra='')=>`<button type="button" class="ftRow" onclick="go('${k}')">${ico(k)}<span><b>${t}</b><small>${s}</small>${extra}</span><i aria-hidden="true">›</i></button>`;
- const label=v.day===null?(plan.length?'RECUPERACIÓN':'ENTRENAMIENTO'):v.draftActive?'SESIÓN EN CURSO':v.done?'SESIÓN COMPLETADA':'ENTRENAMIENTO DE HOY';
+ const label=v.day===null?(plan.length?'RECUPERACIÓN':'ENTRENAMIENTO'):v.draftActive?'SESIÓN EN CURSO':v.done?'SESIÓN COMPLETADA':(ff60SmartState().rotation?'SIGUIENTE SESIÓN':'ENTRENAMIENTO DE HOY');
  const txt=v.goal?(v.count>=v.goal?'Semana completada · '+v.count+'/'+v.goal:v.count+' de '+v.goal+' días esta semana'):'Estadísticas y logros';
  box.innerHTML=`<div class="ftHello">Hola, <span>${esc(first)}</span><small>${esc(date)}</small></div>
  <div class="ftPhoto ft${v.image}"><button type="button" id="ftCycle" title="Cambiar foto" aria-label="Cambiar foto, ${ff53Covers.indexOf(v.image)+1} de ${ff53Covers.length}"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 0 0-14-3L4 10m0-6v6h6M4 14a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></svg></button><strong>${label}</strong><b>${esc(v.name)}</b><span>${esc(v.sub)}</span>
