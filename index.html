@@ -100,6 +100,62 @@ body.ff-gated #ff2973-welcome{display:none}
 #ff64 .friesBtn{background:transparent;border:0;font-size:12px;padding:3px;min-height:32px;margin:2px 0;color:#d4be90}
 #ff64 [data-rows]>div{border:1px solid #5b4b2c;background:#211e18;padding:10px;border-radius:14px;gap:5px}
 #ff64 [data-rows] input{width:63px;text-align:center;padding:5px}
+#ff64{position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;padding:0;margin:0;border:none;border-radius:0;background:#101113;color:#fafafa;overflow:auto;--sun:#ffda80;line-height:1.28}
+#ff64 *{box-sizing:border-box}
+#ff64 header{position:relative;z-index:2;max-width:530px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 10px 8px;background:transparent;border:0;box-shadow:none;font-size:19px}
+#ff64 header button,#ff64 .tools button,#ff64 .steps button,#ff64 .edit,#ff64 .sheet .dose button{border:0;background:none;color:white;padding:0;min-height:44px;box-shadow:none;font-size:25px}
+#ff64 svg{width:26px;height:26px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+#ff64 header span,#ff64 .dose strong,#ff64 .edit,#ff64 .steps .chosen,#ff64 .tools [aria-pressed=true]{color:var(--sun)}
+#ff64[data-view=live] main,#ff64[data-view=result] .live{display:none}
+#ff64 .live{position:absolute;inset:0;min-height:480px;overflow:hidden;text-align:center;background:#171819}
+#ff64 video{position:absolute;inset:0;object-fit:cover;width:100%;height:100%}
+#ff64 .target,#ff64 .preview{position:relative;border-radius:25px;aspect-ratio:1}
+#ff64 .target{margin: max(80px,15dvh) auto 0;width:min(87vw,49dvh);box-shadow:0 0 0 100vmax #0009}
+#ff64 .target:after,#ff64 .preview:after{content:'';position:absolute;inset:0;pointer-events:none;border:4px solid var(--sun);border-radius:inherit;mask:linear-gradient(to right,#000 20%,transparent 20% 80%,#000 80%) intersect,linear-gradient(#000 20%,transparent 20% 80%,#000 80%)}
+#ff64 .live p,#ff64 .live small{position:relative;display:block;margin:20px auto;color:white;max-width:82%;font-size:16px}
+#ff64 .live small{position:absolute;bottom:env(safe-area-inset-bottom);left:0;right:0;font-size:12px;color:#ddd}
+#ff64 .tools{position:absolute;bottom:calc(8dvh + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-around;left:0;right:0;max-width:470px;margin:auto}
+#ff64 .tools button{font-size:14px;width:78px;display:grid;gap:6px;justify-items:center}
+#ff64 .tools [data-camera]{width:clamp(62px,11dvh,94px);aspect-ratio:1;border-radius:50%;background:linear-gradient(130deg,#ffe6a1,#e9af3d);box-shadow:0 5px #a87619;align-items:center;color:#161410}
+#ff64 [data-camera] svg{width:38px;height:38px}
+#ff64 main{display:flex;flex-direction:column;justify-content:space-evenly;max-width:470px;min-height:calc(100dvh - 62px - env(safe-area-inset-top));width:100%;margin:auto;padding:5px 20px calc(17px + env(safe-area-inset-bottom));gap:10px;background:none}
+#ff64 .preview{width:min(58vw,31dvh);padding:9px;margin:0 auto}
+#ff64 .preview canvas{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;padding:9px;border-radius:27px;cursor:default}
+#ff64 [role=status]{text-align:center}#ff64 [role=status]:empty{display:none}
+#ff64 h2{font-size:25px;letter-spacing:-.7px;line-height:1.15}
+#ff64 [data-info67]{margin:5px 0 20px;color:#c5c6ca}
+#ff64 .dose{display:flex;align-items:center;justify-content:space-between;font-size:17px}
+#ff64 [type=range]{appearance:none;display:block;background:transparent;margin:4px auto 0;padding:0;min-height:38px;width:90%;box-shadow:none;border:0;accent-color:var(--sun);cursor:pointer}
+#ff64 [type=range]::-webkit-slider-runnable-track{height:8px;border-radius:10px;background:linear-gradient(to right,var(--sun) var(--pos),#464749 var(--pos))}
+#ff64 [type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:#181818;border:6px solid var(--sun);margin-top:-9px;box-shadow:0 0 0 5px #ffda8020}
+#ff64 .steps{display:flex;justify-content:space-between;padding:0 2%;margin-bottom:13px}
+#ff64 .steps button{color:#bdbdc2;font-size:15px;min-height:33px}
+#ff64 [data-sum]{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#414144;border-radius:18px;border:1px solid #414144;overflow:hidden;color:#c6c7cb;margin:0;font-size:13px}
+#ff64 [data-sum] div{padding:13px 3px;background:#1e1f21}
+#ff64 [data-sum] b{display:block;color:white;font-size:19px;margin-bottom:3px}
+#ff64 [data-sum] div:first-child b{color:var(--sun)}
+#ff64 .edit{font-size:16px;font-weight:600}
+#ff64 footer{position:static;background:none;padding:0;display:block;border:0}
+#ff64 .gold{border-radius:15px;background:linear-gradient(110deg,#ffe19a,#e7b54d);color:#171410;font-weight:700;min-height:54px}
+#ff64 .shade{position:fixed;inset:0;background:#000a;display:flex;align-items:end;z-index:5}
+#ff64 .sheet{background:#191a1c;padding:18px 18px calc(20px + env(safe-area-inset-bottom));width:min(100%,500px);margin:auto auto 0;border-radius:26px 26px 0 0;max-height:88dvh;overflow:auto;overscroll-behavior:contain}
+#ff64 .sheet .dose strong{font-size:20px;color:white}
+#ff64 .sheet input[type=search]{margin:10px 0;border:1px solid #937538}
+#ff64 [data-done]{margin-top:12px}
+#ff64 .sheet [data-rows] input{width:72px}
+@media(max-height:600px){#ff64 .target{width:min(72vw,39dvh)}#ff64 .tools{bottom:48px}}
+#ff64 .fields details{border:0;background:none;margin:0;padding:0}
+#ff64 .fields summary{color:#ccc;font-size:14px;padding:12px 0}
+#ff64 article{padding:10px 0;margin:0;border:0;background:none;box-shadow:none}
+#ff64 .live .tools [disabled]{opacity:.45}
+#ff64 main{min-height:calc(100dvh - 70px - env(safe-area-inset-top))}
+#ff64 .preview{width:min(60vw,30dvh)}
+#ff64 .sheet .dose{margin-bottom:12px}
+#ff64 .preview{width:min(57vw,27dvh)}
+#ff64 article{padding:0}
+#ff64 .steps{margin-bottom:6px}
+#ff64 .steps button{min-height:40px}
+@media(max-height:740px){#ff64 .preview{width:23dvh}#ff64 [data-info67]{margin-bottom:8px}#ff64 [data-sum] div{padding:8px 0}#ff64 main{gap:4px}}
 </style><body><style id="ff-cinematic-style">
 #ff-cinema-intro{position:fixed;inset:0;z-index:2147483647;background:#080808;display:grid;place-items:center;overflow:hidden;pointer-events:none;isolation:isolate}#ff-cinema-intro:before{content:'';position:absolute;inset:-40%;background:conic-gradient(from 30deg,transparent 0deg,#d9a83b22 30deg,transparent 75deg,transparent 180deg,#f9d98433 220deg,transparent 260deg);animation:ffIntroLight 2.4s ease-out both}#ff-cinema-intro img{position:relative;width:min(78vw,420px);height:auto;max-height:65vh;object-fit:contain;filter:drop-shadow(0 0 25px #e9b64b55);animation:ffIntroLogo 2.3s cubic-bezier(.16,1,.3,1) both}#ff-cinema-intro i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 10px #e8b44d;animation:ffIntroDust 2s var(--delay) both}#ff-cinema-intro.ff-intro-exit{animation:ffIntroOut .32s ease both}@keyframes ffIntroOut{from{opacity:1}to{opacity:0;visibility:hidden}}@keyframes ffIntroLogo{0%{opacity:0;transform:scale(.72);filter:brightness(.2)}35%{opacity:1;filter:brightness(1.3) drop-shadow(0 0 30px #e9b64b66)}80%,100%{opacity:1;transform:scale(1);filter:brightness(1)}}@keyframes ffIntroLight{from{transform:rotate(-60deg) scale(.8)}to{transform:rotate(70deg) scale(1.2)}}@keyframes ffIntroDust{0%{opacity:0;transform:translateY(30px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-65px)}}
 @media(prefers-reduced-motion:reduce){#ff-cinema-intro{display:none!important}} 
@@ -1546,28 +1602,40 @@ if(quick){
    }catch{postMessage({failed:true})}
   }
  }
- const launch=document.createElement('button');
- launch.type='button';launch.id='ff64launch';launch.innerHTML='<span>✦ &nbsp; Analizar plato con IA</span><span>›</span>';buttons.after(launch);
+ const launch=$('ff48camera');
  launch.onclick=()=>{
   stop();
   const dialog=document.createElement('dialog');dialog.id='ff64';dialog.setAttribute('aria-label','Smart Scan');
-  dialog.innerHTML=`<header><div><small>SMART SCAN</small><h2>¿Qué vas a comer?</h2></div><button aria-label="Cerrar">×</button></header>
-   <canvas width="224" height="224" hidden></canvas>
-   <div class="pair"><button data-camera>Hacer foto</button><button data-library>Galería</button></div>
-   <input type="file" accept="image/*" capture="environment" hidden><input type="file" accept="image/*" hidden>
-   <p data-hint>Fotografía solo el plato. El análisis se hace en tu móvil. La primera descarga ronda los 170 MB. Usa wifi.</p>
-   <button class="gold" disabled>Analizar en mi móvil</button>
-   <p role="status"></p><div data-chips></div>
-   <input type="search" placeholder="Buscar ingrediente o marca" aria-label="Buscar ingrediente o marca"><div data-list></div>
-   <div data-rows></div><p data-note hidden>Gramos orientativos. La foto no mide el grosor ni la escala. Comprueba la preparación y evita duplicar ingredientes.</p>
-   <footer hidden><div data-sum></div><button class="gold">Añadir a mi selección</button></footer>`;
+  dialog.innerHTML=`
+  <header><button aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><strong>Resumen de la comida</strong><button aria-label="Cerrar">×</button></header>
+  <div class="live"><video autoplay muted playsinline></video><div class="target"></div>
+  <p data-hint>Centra el plato con buena luz.</p>
+  <div class="tools"><button data-library><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 17 5-6 4 4 3-3 5 5"/><circle cx="16" cy="8" r="1"/></svg>Galería</button>
+  <button data-camera aria-label="Hacer foto"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+  <button data-flash disabled><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg>Flash</button></div>
+  <small>Primera descarga ≈ 170 MB · Mejor con wifi</small></div>
+  <input type="file" accept="image/*" capture="environment" hidden><input type="file" accept="image/*" hidden>
+  <main><div class="preview"><canvas width="224" height="224"></canvas></div>
+  <button class="gold" hidden>Analizar</button><p role="status"></p>
+  <article hidden><h2></h2><p data-info67></p>
+  <div class="dose"><b>Ración</b><strong></strong></div>
+  <input type="range" min="0" max="4" step="1" value="2" aria-label="Ración">
+  <div class="steps"><button>¼</button><button>½</button><button>1×</button><button>1½</button><button>2×</button></div>
+  <div data-sum></div></article>
+  <button class="edit">Añadir o editar detalles</button>
+  <footer hidden><button class="gold">Confirmar y registrar</button></footer></main>
+  <div class="shade" hidden><section class="sheet" role="dialog" aria-label="Editar comida">
+  <div class="dose"><strong>Detalles de la comida</strong><button aria-label="Volver al resumen">×</button></div>
+  <div class="fields"><div data-rows></div>
+  <input type="search" placeholder="Buscar otro alimento" aria-label="Buscar alimento"><div data-list></div><div data-chips></div>
+  <button class="gold" data-done>Ver resumen</button></div></section></div>`;
   document.body.append(dialog);
   const q=s=>dialog.querySelector(s),canvas=q('canvas'),ctx=canvas.getContext('2d'),status=q('[role=status]'),run=q('.gold'),search=q('[type=search]'),list=q('[data-list]'),chips=q('[data-chips]'),rows=q('[data-rows]'),foot=q('footer'),add=q('footer button'),items=[];
   const files=dialog.querySelectorAll('[type=file]'),active=()=>alive()&&dialog.open;
   let worker,timer,seq=0,img,area;
   function halt(){clearTimeout(timer);worker?.terminate();worker=null}
-  function close(){halt();img?.close();dialog.remove()}
-  q('header button').onclick=()=>dialog.close();
+  function close(){release();halt();img?.close();dialog.remove()}
+  
   dlg.addEventListener('close',()=>dialog.close(),{once:true});
   dialog.onclose=close;
   // Detect separated golden sticks, never infer mass from pixel area alone.
@@ -1592,7 +1660,7 @@ if(quick){
    return out.length<=80?out:[]
   }
   const countBtn=document.createElement('button'),box=document.createElement('section');
-  countBtn.hidden=box.hidden=true;countBtn.textContent='Herramienta extra · Contar bastones';countBtn.className='friesBtn';
+  countBtn.hidden=box.hidden=true;countBtn.textContent='Contar bastones de patata';countBtn.className='friesBtn';
   box.className='fries';
   box.innerHTML=`<div><strong>Patatas en bastones</strong><button data-back>Volver</button></div>
   <canvas aria-label="Piezas detectadas"></canvas>
@@ -1602,7 +1670,7 @@ if(quick){
   <div><label>Gramos por pieza<input type="number" step="0.1" min="0.1" max="100" value="6.9"></label><label>Aceite añadido (g)<input type="number" step="0.1" min="0" max="100" value="0"></label></div>
   <small data-info></small><p data-result aria-live="polite"></p>
   <button class="gold">Usar estimación</button>`;
-  run.after(box);list.after(countBtn);
+  q(".sheet").append(box);const more=document.createElement('details');more.innerHTML='<summary>Herramientas</summary>';list.after(more);more.append(countBtn);
   const c=box.querySelector('canvas'),pen=c.getContext('2d'),prep=box.querySelector('select'),[mass,oil]=box.querySelectorAll('input'),use=box.querySelector('.gold');
   const kinds=[
    ['Patatas frescas en airfryer',[95,2.5,19,.2]],['Patatas prefritas en airfryer',[161,2.51,27.5,5.13]],
@@ -1636,9 +1704,7 @@ if(quick){
   };
   function showCount(on){
    box.hidden=!on;
-   for(const node of [canvas,countBtn,q('.pair'),q('[data-hint]'),run,status,chips,search,list,rows])node.hidden=on;
-   if(on)foot.hidden=q('[data-note]').hidden=true;else updateSum();
-   dialog.scrollTop=0
+   q('.fields').hidden=on;q('.sheet').scrollTop=0
   }
   countBtn.onclick=()=>{
    if(!img)return;
@@ -1654,7 +1720,7 @@ if(quick){
   use.onclick=()=>{
    estimateFries();if(!active()||!portion.length||box.hidden)return;
    if(items.length+selected.length+portion.length>30)return alert('Máximo de 30 ingredientes.');
-   items.push(...portion);showCount(false);draw();rows.scrollIntoView({block:'center'})
+   const pi=items.findIndex(x=>String(x.food.id).startsWith("ff65-"));if(pi>=0)items.splice(pi,1);items.push(...portion);showCount(false);draw();rows.scrollIntoView({block:'center'})
   };
   // Whole frame, separate objects against a plain background, then overlapping quadrants.
   function frames(){
@@ -1712,7 +1778,8 @@ if(quick){
   let pending=null;
   function setItem(food,hit){
    if(items.length+selected.length>=30)return alert('Máximo de 30 ingredientes.');
-   items.push(portionGuess(food,hit));pending=null;search.value='';find();draw();rows.scrollIntoView({block:'center'})
+   const swap=hit?.name==='Hamburguesa'?items.findIndex(x=>clean(x.food.name).startsWith('hamburguesa')):-1;
+   if(swap>=0)items[swap]=portionGuess(food,hit);else items.push(portionGuess(food,hit));pending=null;search.value='';find();draw();rows.scrollIntoView({block:'center'})
   }
   function suggest(results){
    const hits=new Map();
@@ -1733,29 +1800,85 @@ if(quick){
     const support=tiles.map(t=>t.choices[0].name?.startsWith(hit.name)&&t.choices[0].score>.18);
     if(!(support[0]&&support[3]||support[1]&&support[2]))hit.parts=[Math.max(...hit.parts)]
    }
-   status.textContent=hits.size?'¿Qué ves en tu plato? Confirma solo los alimentos presentes. Las propuestas pueden ser alternativas.':'Sin coincidencias claras. Busca el alimento y te propondré una ración.';
+   let primary=true,mainHit;
    for(const hit of [...hits.values()].sort((a,b)=>b.rank-a.rank).slice(0,9)){
     const name=hit.name,b=document.createElement('button');
-    if(name==='Patatas en bastones'){b.textContent='Contar bastones';b.onclick=()=>countBtn.click();chips.append(b);continue}
+    if(name==='Patatas en bastones'){
+     if(primary){items.push({food:{id:'ff65-4',name:kinds[4][0],values:kinds[4][1],unit:'g'},amount:160,why:'Ración típica'});primary=false}
+     b.textContent='Contar bastones';b.onclick=()=>countBtn.click();chips.append(b);continue}
     const matches=options().filter(f=>clean(f.name).includes(clean(name)));
     if(!matches.length)continue;
+    if(primary){
+     const score=f=>{const n=clean(f.name),t=clean(name);return (n===t||t==='pan'&&n==='pan blanco'?18:n.startsWith(t+' ')?10:0)+(extras.includes(f)&&t==='hamburguesa'?15:0)+(/cocinad|cocid|plancha|asad/.test(clean(f.state))?5:0)-(f.brand?2:0)};
+     const food=matches.sort((a,b)=>score(b)-score(a))[0];
+     if(clean(food.name).startsWith(clean(name))){items.push(portionGuess(food,hit));mainHit=hit;primary=false}
+    }
+    if(hit===mainHit&&name!=='Hamburguesa')continue;
     b.textContent=name+(name==='Hamburguesa'?' · ¿con pan o solo carne?':'');
     b.onclick=()=>{pending=hit;search.value=name;find();search.scrollIntoView({block:'center'})};chips.append(b)
    }
+   result(items.length?'':'No hay una coincidencia clara. Elige el alimento para estimar la ración.')
   }
 
   function paint(x,y,w,h){
    pending=null;search.value='';find();area={x,y,w,h};canvas.height=Math.max(1,Math.round(224*h/w));ctx.drawImage(img,x,y,w,h,0,0,224,canvas.height);
    countBtn.hidden=false;canvas.hidden=false;run.disabled=false;chips.replaceChildren();status.textContent='Incluye el plato entero. Toca una zona para ampliarla o vuelve a tocar para deshacer el zoom.';
   }
-  canvas.onclick=e=>{
-   if(run.disabled||!img)return;
-   const w=img.width,h=img.height,r=canvas.getBoundingClientRect();
-   if(area.w<w)return paint(0,0,w,h);
-   const cx=w*(e.clientX-r.left)/r.width,cy=h*(e.clientY-r.top)/r.height;
-   paint(Math.max(0,Math.min(cx-w/4,w/2)),Math.max(0,Math.min(cy-h/4,h/2)),w/2,h/2)
+  const video=q('video'),flash=q('[data-flash]'),hint=q('[data-hint]'),sheet=q('.shade'),slider=q('[type=range]'),detail=q('.edit'),article=q('article');
+  let oldStep,stream,editing=false,snapshot=[],epoch=0;
+  function release(){
+   ++epoch;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;flash.disabled=true;flash.setAttribute('aria-pressed','false')
+  }
+  async function camera(){
+   release();halt();seq++;img?.close();img=null;items.length=0;slider.value=2;dialog.dataset.view='live';more.open=false;dialog.scrollTop=0;
+   q('header strong').innerHTML='FRANX<span>FITNESS</span>';hint.textContent='Centra el plato con buena luz.';
+   const id=epoch;
+   try{
+    const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false});
+    if(!active()||id!==epoch){media.getTracks().forEach(t=>t.stop());return}
+    stream=media;video.srcObject=media;await video.play();
+    if(epoch===id)flash.disabled=!media.getVideoTracks()[0].getCapabilities?.().torch
+   }catch{if(epoch===id){release();hint.textContent='Pulsa el disparador para abrir la cámara o elige una foto.'}}
+  }
+  flash.onclick=async()=>{const torch=flash.getAttribute('aria-pressed')!=='true';try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch}]});flash.setAttribute('aria-pressed',String(torch))}catch{flash.disabled=true}};
+  q('[data-library]').onclick=()=>files[1].click();
+  q('[data-camera]').onclick=async()=>{
+   if(!video.videoWidth||!stream)return files[0].click();
+   const id=epoch,v=video.getBoundingClientRect(),t=q('.target').getBoundingClientRect(),w=video.videoWidth,h=video.videoHeight,k=Math.max(v.width/w,v.height/h);
+   try{
+    const pic=await createImageBitmap(video,Math.round((t.left-v.left-v.width/2)/k+w/2),Math.round((t.top-v.top-v.height/2)/k+h/2),Math.floor(t.width/k),Math.floor(t.height/k));
+    if(id!==epoch||!active())return pic.close();
+    begin(pic)
+   }catch{if(id===epoch)hint.textContent='Vuelve a intentarlo o elige una foto.'}
   };
-  dialog.querySelectorAll('.pair button').forEach((b,i)=>b.onclick=()=>files[i].click());
+  function begin(pic){
+   release();img=pic;paint(0,0,pic.width,pic.height);dialog.dataset.view='result';q('header strong').textContent='Resumen de la comida';
+   article.hidden=foot.hidden=detail.hidden=true;dialog.scrollTop=0;run.click()
+  }
+  function back(){
+   if(!box.hidden)return showCount(false);
+   if(editing)return finish(false);
+   if(dialog.dataset.view==='live')dialog.close();else camera()
+  }
+  dialog.oncancel=e=>{e.preventDefault();back()};
+  q('header button').onclick=back;q('header button:last-child').onclick=()=>dialog.close();
+  const factors=[.25,.5,1,1.5,2],factor=()=>factors[+slider.value];
+  function scaled(){return items.map(x=>({...x,amount:Math.max(.1,Math.round(x.amount*factor()*10)/10)}))}
+  slider.oninput=updateSum;
+  q('.steps').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{slider.value=i;updateSum()});
+  detail.onclick=()=>{
+   oldStep=slider.value;snapshot=items.map(x=>({...x}));items.splice(0,items.length,...scaled());slider.value=2;editing=true;sheet.hidden=false;search.value='';pending=null;find();draw();q('.sheet').scrollTop=0;
+   q('main').inert=q('header').inert=true; q('.sheet button').focus({preventScroll:true})
+  };
+  function finish(ok){
+   if(!ok){slider.value=oldStep;items.splice(0,items.length,...snapshot)}
+   editing=false;sheet.hidden=true;q('main').inert=q('header').inert=false;updateSum();detail.focus({preventScroll:true})
+  }
+  sheet.onclick=e=>{if(e.target===sheet)back()};
+  q('.sheet button').onclick=back;q('[data-done]').onclick=()=>finish(true);
+  function result(msg=''){
+   halt();detail.hidden=false;status.textContent=msg;detail.textContent=chips.children.length?'Editar y ver sugerencias':'Añadir o editar detalles';updateSum();dialog.scrollTop=0
+  }
   files.forEach(f=>f.onchange=async()=>{
    const file=f.files[0];if(!file)return;f.value='';const id=++seq;halt();run.disabled=true;img?.close();img=null;countBtn.hidden=true;canvas.hidden=true;chips.replaceChildren();
    try{
@@ -1763,8 +1886,8 @@ if(quick){
     const pic=await createImageBitmap(file);
     if(!active()||id!==seq){pic.close();return}
     if(pic.height>pic.width*6||pic.width>pic.height*6){pic.close();throw Error()}
-    img=pic;paint(0,0,img.width,img.height)
-   }catch{if(id===seq)status.textContent='No pude abrir la imagen. Prueba con un JPG de menos de 20 MB.'}
+    begin(pic)
+   }catch{if(id===seq)hint.textContent='No pude abrir la imagen. Prueba con un JPG de menos de 20 MB.'}
   });
   const clean=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
   function find(){
@@ -1780,30 +1903,39 @@ if(quick){
   }
   search.oninput=()=>{pending=null;find()};
   function updateSum(){
-   foot.hidden=q('[data-note]').hidden=!items.length;
-   const ok=items.length&&items.every(x=>Number.isFinite(x.amount)&&x.amount>=0.1&&x.amount<=5000);
-   const v=items.reduce((sum,x)=>ff23Calculate([x]).map((n,i)=>n+sum[i]),[0,0,0,0]).map(ff23Round);
-   add.disabled=!ok||v.some(x=>x>10000);
-   q('[data-sum]').textContent=!ok?'Indica la cantidad de cada ingrediente':add.disabled?'Revisa las cantidades':'≈ '+v[0]+' kcal · P '+v[1]+' g · HC '+v[2]+' g · G '+v[3]+' g'
+   const ok=items.length&&items.every(x=>Number.isFinite(x.amount)&&x.amount>=.1&&x.amount<=5000);
+   foot.hidden=article.hidden=!items.length;
+   q('[data-done]').disabled=!ok;
+   const batch=scaled(),v=ok?ff23Calculate(batch).map(ff23Round):[0,0,0,0];
+   add.disabled=!ok||batch.some(x=>x.amount>5000)||v.some(x=>!Number.isFinite(x)||x>10000)||selected.length+items.length>30;
+   add.textContent=add.disabled?'Revisa la ración':selected.length?'Añadir a mi selección':planning?'Añadir al menú':mode==='extra'?'Confirmar y registrar':'Aplicar a la alternativa';
+   if(!items.length)return;
+   q('h2').textContent=items.map(x=>x.food.name).join(' + ');
+   q('[data-info67]').textContent=(items.length===1&&items[0].why?.startsWith('Ración típica')?'Ración orientativa · ':'Estimación · ')+batch.map(x=>x.amount.toLocaleString('es-ES')+' '+x.food.unit).join(' + ');
+   q('article .dose strong').textContent=String(factor()).replace('.',',')+'×';
+   slider.setAttribute('aria-valuetext',factor()+' raciones');
+   slider.style.setProperty('--pos',slider.value*25+'%');
+   q('.steps').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('chosen',i===+slider.value));
+   q('[data-sum]').innerHTML=[0,2,1,3].map(i=>'<div><b>'+(i?v[i].toLocaleString('es-ES')+' g':Math.round(v[i])+' kcal')+'</b>'+['Calorías','Proteínas','Carbohidratos','Grasas'][i]+'</div>').join('');
   }
   function draw(){
    rows.replaceChildren();items.forEach((x,i)=>{
     const row=document.createElement('div');row.innerHTML='<span></span><input type="number" step="0.1" min="0.1" max="5000" inputmode="decimal"><small></small><button aria-label="Quitar">×</button>';
-    row.firstChild.textContent=ff23Name(x.food);const why=document.createElement('small');why.textContent=x.why||'Estimación';row.firstChild.append(why);const inp=row.querySelector('input');inp.value=x.amount||'';inp.setAttribute('aria-label',x.food.name+' en '+x.food.unit);inp.oninput=()=>{x.amount=inp.valueAsNumber;why.textContent='Ajuste manual';updateSum()};
+    row.firstChild.textContent=ff23Name(x.food).replace(/ · tal cual$/i,'');const why=document.createElement('small');why.textContent=x.why||'Estimación';row.firstChild.append(why);const inp=row.querySelector('input');inp.value=x.amount||'';inp.setAttribute('aria-label',x.food.name+' en '+x.food.unit);inp.oninput=()=>{x.amount=inp.valueAsNumber;x.why=why.textContent='Ajuste manual';updateSum()};
     row.children[2].textContent=x.food.unit;row.lastChild.onclick=()=>{items.splice(i,1);draw()};rows.append(row)
    });updateSum()
   }
-  add.onclick=()=>{if(!active()||add.disabled||!items.length||selected.length+items.length>30)return;selected.push(...items);renderSelected();dialog.close()};
-  function failed(){halt();run.disabled=false;status.textContent='No se pudo analizar. Comprueba el wifi y la memoria disponible o busca los ingredientes abajo.'}
+  add.onclick=()=>{if(!active()||add.disabled||!items.length||selected.length+items.length>30)return;const direct=!selected.length;selected.push(...scaled());renderSelected();dialog.close();if(direct)$('f23apply').click()};
+  function failed(){result('No se pudo analizar la foto. Usa el buscador o vuelve a intentarlo con wifi.')}
   run.onclick=()=>{
    if(!active()||!img||run.disabled)return;run.disabled=true;pending=null;search.value='';find();chips.replaceChildren();status.textContent='Preparando el modelo en tu móvil…';
    try{
     if(!worker){
      const u=URL.createObjectURL(new Blob(['('+ff64Engine.toString()+')()'],{type:'text/javascript'}));
      worker=new Worker(u,{type:'module'});URL.revokeObjectURL(u);
-     worker.onerror=failed;
+     const current=worker;worker.onerror=()=>{if(current===worker)failed()};
      worker.onmessage=({data})=>{
-      if(!active())return halt();
+      if(current!==worker)return;if(!active())return halt();
       if(data.failed)return failed();
       if(data.stage){status.textContent='Analizando zonas · '+data.stage+' / '+data.total;return}
       if(data.progress!=null){status.textContent=data.progress<100?'Cargando modelo · '+data.progress+' %':'Analizando…';return}
@@ -1814,9 +1946,9 @@ if(quick){
     timer=setTimeout(failed,180000);worker.postMessage(frames())
    }catch{failed()}
   };
-  dialog.showModal()
+  dialog.showModal();camera()
  };
- $('ff48camera').onclick=()=>{setMethod('scan');$('f23scan').click()};
+
  panel.querySelector('h3').remove();
  const footer=document.createElement('div');footer.className='ff48foot';
  footer.innerHTML='<button type="button" id="ff48toggle"></button>';
@@ -1959,7 +2091,7 @@ const ff295PriorGo=go;go=function(k,d){let r=ff295PriorGo(k,d);if(k==='home')ff2
 setInterval(ff295Poll,45000);setInterval(ff185ClientNotice,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){ff295Poll();ff185ClientNotice()}});
 
 // V2.9.8 · User feedback, independent from training feedback.
-const ffUFVersion='2.9.66',ffUFLabels={rating:'Valoración',suggestion:'Sugerencia',bug:'Error'},ffUFStatus={pending:'Pendiente',review:'En revisión',resolved:'Solucionado'},ffUFFields='id,sender_id,sender_name,kind,rating,message,app_version,device,status,created_at,updated_at';
+const ffUFVersion='2.9.67',ffUFLabels={rating:'Valoración',suggestion:'Sugerencia',bug:'Error'},ffUFStatus={pending:'Pendiente',review:'En revisión',resolved:'Solucionado'},ffUFFields='id,sender_id,sender_name,kind,rating,message,app_version,device,status,created_at,updated_at';
 function ffUFAccount(){if(!configured||!cloud||!user||user.id!==scope||document.body.classList.contains('ff-gated'))throw Error('Inicia sesión para enviar o consultar opiniones.');return user.id}
 function ffUFIcon(k){return ({rating:'★',suggestion:'✦',bug:'⚑',news:'↗',history:'◷'})[k]||'✦'}
 function ffUFModal(title){let d=document.createElement('dialog');d.className='ffUF-dialog';d.innerHTML=`<header><div><small>FRANXFITNESS COMMUNITY</small><h2>${esc(title)}</h2></div><button type="button" data-close aria-label="Cerrar">×</button></header><div data-content></div>`;document.body.append(d);d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();return d}
@@ -1972,7 +2104,7 @@ if(kind==='bug'){let file=root.querySelector('[data-shot]'),preview=root.querySe
 form.onsubmit=async e=>{e.preventDefault();if(loading||sending)return;let text=form.message.value.trim();if(kind==='rating'&&!rating){result.textContent='Selecciona una puntuación.';return}if(kind!=='rating'&&text.length<5){result.textContent='Escribe al menos 5 caracteres.';return}if(!form.consent.checked)return;try{if(ffUFAccount()!==uid)throw Error('La cuenta ha cambiado.');sending=true;send.disabled=true;result.textContent='Enviando…';let diagnostic=kind==='bug'&&form.diagnostic.checked;let id=await callData(cloud.rpc('ff298_feedback_send',{p_kind:kind,p_rating:kind==='rating'?rating:null,p_message:text,p_version:diagnostic?ffUFVersion:null,p_device:diagnostic?ffUFDevice():null,p_screenshot:kind==='bug'?shot:null}));if(!id)throw Error('El servidor no ha confirmado el envío.');if(d.open&&user?.id===uid){root.innerHTML='<div class="ffUF-thanks"><span>✓</span><h3>¡Gracias por formar parte del cambio!</h3><p>Tu opinión ha sido enviada. Puedes consultar su estado en Mis envíos.</p><button class="gold" data-done>Volver a Perfil</button></div>';root.querySelector('[data-done]').onclick=()=>d.close()}}catch(err){if(d.open)result.textContent='No se ha podido confirmar el envío: '+err.message}finally{sending=false;send.disabled=false}};
 }
 function ffUFHistory(){let d=ffUFModal('Mis envíos'),root=d.querySelector('[data-content]');root.textContent='Cargando…';(async()=>{try{let uid=ffUFAccount(),rows=await callData(cloud.from('ff_app_feedback').select('id,kind,rating,message,status,created_at').eq('sender_id',uid).order('created_at',{ascending:false}).limit(50));if(!d.open||user?.id!==uid)return;root.innerHTML=(rows||[]).map(r=>`<article class="ffUF-row"><small>${esc(ffUFLabels[r.kind])} · ${esc(ffUFStatus[r.status])} · ${esc(new Date(r.created_at).toLocaleDateString('es-ES'))}</small>${r.rating?`<b>${'★'.repeat(r.rating)} (${r.rating}/5)</b>`:''}<p>${esc(r.message||'Sin comentario')}</p></article>`).join('')||'<p>Todavía no has enviado opiniones.</p>'}catch(e){if(d.open)root.textContent='No se pudieron consultar tus envíos: '+e.message}})()}
-function ffUFNews(){let d=ffUFModal('Novedades de la aplicación');d.querySelector('[data-content]').innerHTML=[['2.9.66','SMART SCAN · RACIONES','Revisa alimentos de varias zonas de la foto con cantidades orientativas.'],['2.9.65','SMART SCAN · AIRFRYER','Cuenta bastones de patata en la foto y revisa el peso, la preparación y el aceite.'],['2.9.64','SMART SCAN','Analiza una foto del plato en tu móvil. Confirma los alimentos y las cantidades antes de registrarlos.'],['2.9.63','SMART TRAINING CORREGIDO','La última sesión vuelve a aparecer dentro del ejercicio aunque se haya cambiado su nombre.'],['2.9.62','HISTORIAL POR EJERCICIO','Los cambios de nombre, como Pullover en polea y Pullover en polea alta, conservan el historial.'],['2.9.61','PROGRESIÓN CORREGIDA','La tarjeta de registros cambia con el ejercicio elegido y deja de mostrar siempre Bilbo.'],['2.9.60','INICIO INTELIGENTE','La pantalla principal muestra la siguiente sesión y permite continuar un entrenamiento pendiente.'],['2.9.59','RÉCORDS REALES','Los logros celebran solo mejoras de peso o repeticiones.'],['2.9.58','RESUMEN COMPACTO','Logo y nombre juntos, con duración, volumen, series y ejercicios en un único bloque.'],['2.9.57','RESUMEN TRANSPARENTE','La plantilla PNG se descarga sin fondo, con el logo junto al nombre del entrenamiento.'],['2.9.56','RESUMEN COMPARTIBLE','Descarga una plantilla vertical con duración, volumen, series y ejercicios al completar el entreno.'],['2.9.55','ROTACIÓN FLEXIBLE','Los seis días avanzan por sesiones completadas y no por semanas naturales.'],['2.9.54','AVISOS','Ajustes de avisos con borde dorado y flecha más visible.'],['2.9.53','INICIO','Cuatro nuevas portadas de gimnasio. Usa las flechas de Inicio para cambiar la foto.'],['2.9.52','AVISOS','Ajustes simplificados para tus descansos y recordatorios.'],['2.9.51','CREATINA','Elige la hora del recordatorio diario en Ajustes de avisos.'],['2.9.50','ALIMENTOS','Buscador arriba, ficha sin marco y ayuda desplegable.'],['2.9.49','NUTRICIÓN','Nombres de alimentos más cortos y tres pestañas para acceder al diario, la semana y los alimentos.'],['2.9.48','NUTRICIÓN','Accede a cada comida desde el diario, consulta búsquedas recientes y ajusta las cantidades antes de registrarlas.'],['2.9.47','CUESTIONARIO AUTOMÁTICO','Selecciona automáticamente el entrenador vinculado antes de subir la revisión.'],['2.9.46','MEDIDAS BODY TRACKING','Las medidas de cada revisión aparecen ahora en el panel privado del entrenador.'],['2.9.45','FEEDBACK POR EJERCICIO','Añade indicaciones específicas debajo de cada ejercicio del historial del cliente.'],['2.9.44','BODY TRACKING','Comparación antes y después con barra deslizante para revisar el cambio en la misma pose.'],['2.9.43','SEGUIMIENTO','Autoriza el seguimiento de tu entrenador desde Inicio. Puedes cambiar el permiso en Mi entrenador.'],['2.9.42','LOGROS','La celebración de récords aparece al guardar una nueva marca personal.'],['2.9.41','RÉCORD PERSONAL','La celebración suena una sola vez con la caída del disco.'],['2.9.40','APLAUSOS','Tras el impacto del récord se escuchan solo aplausos.'],['2.9.39','SONIDOS','Discos y aplausos al superar una marca. Sonidos breves para tus series y registros.'],['2.9.38','RÉCORD ANIMADO','Celebra tus marcas con el pulgar arriba de Goku.'],['2.9.37','RÉCORDS','Al guardar el entreno, celebra tus mejores marcas de peso, repeticiones y volumen.'],['2.9.36','DESCARTAR ENTRENO','Si no has marcado ninguna serie, puedes descartar el entreno sin registrarlo en tu historial.'],['2.9.35','SMART TRAINING 2.0','Consulta tus marcas y el objetivo de hoy al abrir un ejercicio. Repite la última sesión solo en las filas vacías.'],['2.9.34','PRIVACIDAD Y AVISOS','Consulta tus permisos en Perfil y comprueba los avisos recientes de este móvil en Avisos.'],['2.9.33','MI SEMANA','En Mi progreso puedes revisar tu semana y crear una historia con tus cifras de entrenamiento.'],['2.9.32','INICIO','Escudo completo junto al nombre de FRANXFITNESS.'],['2.9.31','SERIES RÁPIDAS','Añade o quita la última serie o bloque solo para el entreno de hoy.'],['2.9.30','HÍBRIDO','63 ejercicios nuevos con filtros de modalidad y material. Registra minutos o repeticiones según la actividad.'],['2.9.29','BIBLIOTECA','Añade ejercicios de fuerza y cardio desde el botón amarillo bajo el nombre, encima de las pestañas.'],['2.9.28','CARDIO','Introduce la duración en minutos. Para dos minutos y medio, escribe 2,5.'],['2.9.27','SUSTITUIR','El botón Sustituir abre las alternativas desde el primer toque, incluso sin visitar antes la biblioteca.'],['2.9.26','EJERCICIOS','Abre un ejercicio para quitarlo solo del entreno actual o de ese día de la rutina. Puedes restaurarlo al final de la lista.'],['2.9.25','SUSTITUCIONES','Pulsa Sustituir junto al ejercicio para guardar una alternativa en tu rutina. Puedes volver al original.'],['2.9.23','ENTRENO','Marcas anteriores por ejercicio y serie, con fecha e historial de rutinas archivadas.'],['2.9.22','FOTOS','Nueve fotos nuevas en Entrenamiento de hoy. Pulsa la flecha circular para cambiar la portada sin modificar tu rutina.'],['2.9.21','INICIO','Una foto para cada sesión. Accede a tu entrenamiento, nutrición y progreso desde Inicio. Revisión, historial y perfil están en Más.'],['2.9.20','A LA PLANCHA','Busca huevos, pechuga y merluza por preparación. Pesa en crudo y registra el aceite aparte.'],['2.9.19','INICIO','Entrenamiento de hoy, nutrición y revisión. Encuentra tus logros en Mi progreso.'],['2.9.18.5','SMART REQUEST ACCEPT','Acepta solicitudes de rutina sin enlaces; vinculación automática con autorización previa y confirmación interna para solicitudes antiguas. Requiere SQL.'],['2.9.18.4','SMART ANDROID BACK','Botón Atrás del móvil conectado a la navegación interna; regreso por fichas y ventanas sin cerrar la app desde los apartados.'],['2.9.18.3','SMART TRAINING HISTORY','Historial visual con calendario, resumen semanal, sesiones archivadas, filtros y detalle de cada entrenamiento.'],['2.9.18.2','SMART PROFILE ICONS','Iconos dorados específicos en Perfil y tarjetas adaptadas a pantallas estrechas.'],['2.9.18.1','SMART REST FIX','Pantalla activa configurable, recuperación del descanso y avisos sin duplicados. Android puede retrasar avisos con la pantalla bloqueada.'],['2.9.18','SMART INTELLIGENCE & PUSH','Dashboard privado, progresión orientativa y notificaciones push de revisiones con configuración del servidor.'],['2.9.17.1','SMART COACH MOBILE FIX','Menú de cliente a una columna, texto legible y ajustes de ancho en pantallas pequeñas. Sin cambios en los datos ni en SQL.'],['2.9.17','SMART COACH CENTER','Ficha por áreas, seguimiento detallado autorizado, revisión unificada, avisos privados, galería y evolución. Requiere SQL.'],['2.9.16.8','SMART REVIEW DIRECT','Fotos por posición con guardado local, una sola autorización de envío, comprobación de recepción y aviso directo al entrenador.'],['2.9.16.7','SMART CARDIO & REST','Cardio con duración en segundos, biblioteca de 16 actividades, histórico de tiempo y ajuste de descanso −30 s.'],['2.9.16.6','SMART FOOD SEARCH','Buscador habitual sin selector de supermercado; marca en el nombre visible y 557 referencias locales.'],['2.9.16.5','SMART SUPERMARKET NUTRITION','68 nuevas fichas locales · 555 referencias en total. Catálogo online por supermercado y marca, paginado y con acceso a ficha nutricional.'],['2.9.16.4','SMART FITNESS NUTRITION','75 nuevas referencias deportivas y búsquedas mejoradas por marca; fuentes y estimaciones identificadas.'],['2.9.16.3','SMART ROUTINE VIDEO','Acceso a vídeos y técnica desde Ver rutina, sin modificar el plan.'],['2.9.16.2','SMART ROUTINE VIEW','Consulta los ejercicios y objetivos de cada serie sin editar ni iniciar una sesión.'],['2.9.16.1','SINGLE CINEMATIC START','Una sola introducción animada; carga sin segundo logotipo.'],['2.9.16','SMART INTERFACE','Perfil organizado en pantallas independientes y acceso directo a Smart Check-in.'],['2.9.15','CINEMATIC EXPERIENCE','Apertura automática con logo oficial y navegación animada.'],['2.9.14.4','SMART MOTION POLISH','Temporizador centrado, animaciones visibles y prueba desde Perfil.'],['2.9.14.3','SMART SAVE FIX','Guardado independiente de los logros y protección ante errores de historial.'],['2.9.14.2','SMART SESSION FIX','Fecha real al finalizar, corrección manual de fechas y recuperación de los indicadores animados.'],['2.9.14.1','SMART DASHBOARD FIX','Contador semanal actualizado desde el historial activo y archivado, sin duplicar sesiones.'],['2.9.14','SMART MOTION EXPERIENCE','Bienvenida, panel dinámico, temporizador circular, nutrición animada, celebraciones y tres modos de movimiento.'],['2.9.13.3','SMART STRENGTH ACHIEVEMENTS','Logros de carga por ejercicio, siete colores y celebración al finalizar la sesión.'],['2.9.13.2','SMART LIBRARY FIX','Ficha unificada: pestañas y mapa compatibles con vídeos integrados y externos. Historial conservado.'],['2.9.13.1','SMART EXERCISE LINK','Lectura de historial anterior por planificación compatible, alias inequívocos y pestañas compactas.'],['2.9.13','SMART PERFORMANCE','Ficha por ejercicio, mapa muscular orientativo, progresión, rangos e historial identificado.'],['2.9.12.12','SMART VIDEO FIX','Demostraciones seleccionadas para los 34 ejercicios en casa, enlaces alternativos y acceso directo sin búsqueda automática.'],['2.9.12.11','SMART HOME TRAINING','Ejercicios en casa con gomas, mancuernas y peso corporal; técnica y demostraciones externas.'],['2.9.12.10','SMART REVIEW ALERTS','Avisos privados de revisiones recibidas y pendientes de valorar.'],['2.9.12.9','SMART BODY REVIEW','Envío directo de fotos por fecha y galería privada del entrenador.'],['2.9.12.7','INSTALL ASSIST','Guía de instalación desde Inicio y Perfil, adaptada al navegador.'],['2.9.12.6','COACH CONTROL & SMART CHECK-IN','Seguimiento de clientes y revisiones voluntarias semanales o quincenales.'],['2.9.12.5','SMART START','Arranque protegido, reintento de conexión y consultas de planificación en paralelo.'],['2.9.12.4','USER MANAGEMENT','Gestión de cuentas e invitaciones directas.'],['2.9.12.3','COACH REMINDERS','Programación semanal de revisiones.'],['2.9.12.2','EASY BACK','Botón Atrás visible, navegación interna y regreso seguro desde el editor.'],['2.9.11.1','SMART FOOD SCAN','Escaneo con acciones directas, ración, biblioteca privada y etiqueta manual.'],['2.9.11','FINAL POLISH','Interfaz móvil, imágenes sin pérdida, avisos y actualización de la caché.'],['2.9.10','SECURITY & STABILITY','Centro de privacidad, exportación local y solicitudes de derechos.'],['2.9.9.1','TRAINING LIBRARY','Biblioteca de ejercicios dentro de Entrenamiento; Inicio más limpio.'],['2.9.9','WEEKLY REPORT','Resumen privado de entrenamiento, nutrición, Recovery y evolución física con comparación semanal.'],['2.9.8.5','FIRST EXPERIENCE','Guía primero, ficha personal en cinco preguntas y envío voluntario al entrenador.'],['2.9.8.4','GOOGLE REDIRECT FIX','Dirección de acceso, recuperación e invitaciones actualizada.'],['2.9.8.3','GOOGLE ACCESS','Acceso con Google y bienvenida para nuevos usuarios.'],['2.9.8.2','GUIDE REPLAY','Guía de bienvenida de cinco pasos desde Perfil, actualizada con nutrición y opiniones.'],['2.9.8.1','PROFILE FEEDBACK','Opiniones integradas en un desplegable de Perfil.'],['2.9.8','USER FEEDBACK','Valoraciones, sugerencias y errores desde Perfil. Gestión de opiniones en Coach Center.'],['2.9.7.7','HOME ART','Nuevos fondos motivacionales y rotación de frases estoicas.'],['2.9.7.6','NUTRITION PLANNER','Calculadora de calorías y creación de menús propios.'],['2.9.7.5','NOTIFICATION CENTER','Centro de avisos rediseñado.'],['2.9.7','SMART GUIDE','Bienvenida y guía para nuevos usuarios.'],['2.9.5','TRAINING HUB','Plantillas de rutinas, creación propia y solicitudes al entrenador.']].map(([v,t,m])=>`<article class="ffUF-row"><small>V${v}</small><b>${t}</b><p>${m}</p></article>`).join('')}
+function ffUFNews(){let d=ffUFModal('Novedades de la aplicación');d.querySelector('[data-content]').innerHTML=[['2.9.67','SMART SCAN','Haz una foto, ajusta la ración y registra la comida.'],['2.9.66','SMART SCAN · RACIONES','Revisa alimentos de varias zonas de la foto con cantidades orientativas.'],['2.9.65','SMART SCAN · AIRFRYER','Cuenta bastones de patata en la foto y revisa el peso, la preparación y el aceite.'],['2.9.64','SMART SCAN','Analiza una foto del plato en tu móvil. Confirma los alimentos y las cantidades antes de registrarlos.'],['2.9.63','SMART TRAINING CORREGIDO','La última sesión vuelve a aparecer dentro del ejercicio aunque se haya cambiado su nombre.'],['2.9.62','HISTORIAL POR EJERCICIO','Los cambios de nombre, como Pullover en polea y Pullover en polea alta, conservan el historial.'],['2.9.61','PROGRESIÓN CORREGIDA','La tarjeta de registros cambia con el ejercicio elegido y deja de mostrar siempre Bilbo.'],['2.9.60','INICIO INTELIGENTE','La pantalla principal muestra la siguiente sesión y permite continuar un entrenamiento pendiente.'],['2.9.59','RÉCORDS REALES','Los logros celebran solo mejoras de peso o repeticiones.'],['2.9.58','RESUMEN COMPACTO','Logo y nombre juntos, con duración, volumen, series y ejercicios en un único bloque.'],['2.9.57','RESUMEN TRANSPARENTE','La plantilla PNG se descarga sin fondo, con el logo junto al nombre del entrenamiento.'],['2.9.56','RESUMEN COMPARTIBLE','Descarga una plantilla vertical con duración, volumen, series y ejercicios al completar el entreno.'],['2.9.55','ROTACIÓN FLEXIBLE','Los seis días avanzan por sesiones completadas y no por semanas naturales.'],['2.9.54','AVISOS','Ajustes de avisos con borde dorado y flecha más visible.'],['2.9.53','INICIO','Cuatro nuevas portadas de gimnasio. Usa las flechas de Inicio para cambiar la foto.'],['2.9.52','AVISOS','Ajustes simplificados para tus descansos y recordatorios.'],['2.9.51','CREATINA','Elige la hora del recordatorio diario en Ajustes de avisos.'],['2.9.50','ALIMENTOS','Buscador arriba, ficha sin marco y ayuda desplegable.'],['2.9.49','NUTRICIÓN','Nombres de alimentos más cortos y tres pestañas para acceder al diario, la semana y los alimentos.'],['2.9.48','NUTRICIÓN','Accede a cada comida desde el diario, consulta búsquedas recientes y ajusta las cantidades antes de registrarlas.'],['2.9.47','CUESTIONARIO AUTOMÁTICO','Selecciona automáticamente el entrenador vinculado antes de subir la revisión.'],['2.9.46','MEDIDAS BODY TRACKING','Las medidas de cada revisión aparecen ahora en el panel privado del entrenador.'],['2.9.45','FEEDBACK POR EJERCICIO','Añade indicaciones específicas debajo de cada ejercicio del historial del cliente.'],['2.9.44','BODY TRACKING','Comparación antes y después con barra deslizante para revisar el cambio en la misma pose.'],['2.9.43','SEGUIMIENTO','Autoriza el seguimiento de tu entrenador desde Inicio. Puedes cambiar el permiso en Mi entrenador.'],['2.9.42','LOGROS','La celebración de récords aparece al guardar una nueva marca personal.'],['2.9.41','RÉCORD PERSONAL','La celebración suena una sola vez con la caída del disco.'],['2.9.40','APLAUSOS','Tras el impacto del récord se escuchan solo aplausos.'],['2.9.39','SONIDOS','Discos y aplausos al superar una marca. Sonidos breves para tus series y registros.'],['2.9.38','RÉCORD ANIMADO','Celebra tus marcas con el pulgar arriba de Goku.'],['2.9.37','RÉCORDS','Al guardar el entreno, celebra tus mejores marcas de peso, repeticiones y volumen.'],['2.9.36','DESCARTAR ENTRENO','Si no has marcado ninguna serie, puedes descartar el entreno sin registrarlo en tu historial.'],['2.9.35','SMART TRAINING 2.0','Consulta tus marcas y el objetivo de hoy al abrir un ejercicio. Repite la última sesión solo en las filas vacías.'],['2.9.34','PRIVACIDAD Y AVISOS','Consulta tus permisos en Perfil y comprueba los avisos recientes de este móvil en Avisos.'],['2.9.33','MI SEMANA','En Mi progreso puedes revisar tu semana y crear una historia con tus cifras de entrenamiento.'],['2.9.32','INICIO','Escudo completo junto al nombre de FRANXFITNESS.'],['2.9.31','SERIES RÁPIDAS','Añade o quita la última serie o bloque solo para el entreno de hoy.'],['2.9.30','HÍBRIDO','63 ejercicios nuevos con filtros de modalidad y material. Registra minutos o repeticiones según la actividad.'],['2.9.29','BIBLIOTECA','Añade ejercicios de fuerza y cardio desde el botón amarillo bajo el nombre, encima de las pestañas.'],['2.9.28','CARDIO','Introduce la duración en minutos. Para dos minutos y medio, escribe 2,5.'],['2.9.27','SUSTITUIR','El botón Sustituir abre las alternativas desde el primer toque, incluso sin visitar antes la biblioteca.'],['2.9.26','EJERCICIOS','Abre un ejercicio para quitarlo solo del entreno actual o de ese día de la rutina. Puedes restaurarlo al final de la lista.'],['2.9.25','SUSTITUCIONES','Pulsa Sustituir junto al ejercicio para guardar una alternativa en tu rutina. Puedes volver al original.'],['2.9.23','ENTRENO','Marcas anteriores por ejercicio y serie, con fecha e historial de rutinas archivadas.'],['2.9.22','FOTOS','Nueve fotos nuevas en Entrenamiento de hoy. Pulsa la flecha circular para cambiar la portada sin modificar tu rutina.'],['2.9.21','INICIO','Una foto para cada sesión. Accede a tu entrenamiento, nutrición y progreso desde Inicio. Revisión, historial y perfil están en Más.'],['2.9.20','A LA PLANCHA','Busca huevos, pechuga y merluza por preparación. Pesa en crudo y registra el aceite aparte.'],['2.9.19','INICIO','Entrenamiento de hoy, nutrición y revisión. Encuentra tus logros en Mi progreso.'],['2.9.18.5','SMART REQUEST ACCEPT','Acepta solicitudes de rutina sin enlaces; vinculación automática con autorización previa y confirmación interna para solicitudes antiguas. Requiere SQL.'],['2.9.18.4','SMART ANDROID BACK','Botón Atrás del móvil conectado a la navegación interna; regreso por fichas y ventanas sin cerrar la app desde los apartados.'],['2.9.18.3','SMART TRAINING HISTORY','Historial visual con calendario, resumen semanal, sesiones archivadas, filtros y detalle de cada entrenamiento.'],['2.9.18.2','SMART PROFILE ICONS','Iconos dorados específicos en Perfil y tarjetas adaptadas a pantallas estrechas.'],['2.9.18.1','SMART REST FIX','Pantalla activa configurable, recuperación del descanso y avisos sin duplicados. Android puede retrasar avisos con la pantalla bloqueada.'],['2.9.18','SMART INTELLIGENCE & PUSH','Dashboard privado, progresión orientativa y notificaciones push de revisiones con configuración del servidor.'],['2.9.17.1','SMART COACH MOBILE FIX','Menú de cliente a una columna, texto legible y ajustes de ancho en pantallas pequeñas. Sin cambios en los datos ni en SQL.'],['2.9.17','SMART COACH CENTER','Ficha por áreas, seguimiento detallado autorizado, revisión unificada, avisos privados, galería y evolución. Requiere SQL.'],['2.9.16.8','SMART REVIEW DIRECT','Fotos por posición con guardado local, una sola autorización de envío, comprobación de recepción y aviso directo al entrenador.'],['2.9.16.7','SMART CARDIO & REST','Cardio con duración en segundos, biblioteca de 16 actividades, histórico de tiempo y ajuste de descanso −30 s.'],['2.9.16.6','SMART FOOD SEARCH','Buscador habitual sin selector de supermercado; marca en el nombre visible y 557 referencias locales.'],['2.9.16.5','SMART SUPERMARKET NUTRITION','68 nuevas fichas locales · 555 referencias en total. Catálogo online por supermercado y marca, paginado y con acceso a ficha nutricional.'],['2.9.16.4','SMART FITNESS NUTRITION','75 nuevas referencias deportivas y búsquedas mejoradas por marca; fuentes y estimaciones identificadas.'],['2.9.16.3','SMART ROUTINE VIDEO','Acceso a vídeos y técnica desde Ver rutina, sin modificar el plan.'],['2.9.16.2','SMART ROUTINE VIEW','Consulta los ejercicios y objetivos de cada serie sin editar ni iniciar una sesión.'],['2.9.16.1','SINGLE CINEMATIC START','Una sola introducción animada; carga sin segundo logotipo.'],['2.9.16','SMART INTERFACE','Perfil organizado en pantallas independientes y acceso directo a Smart Check-in.'],['2.9.15','CINEMATIC EXPERIENCE','Apertura automática con logo oficial y navegación animada.'],['2.9.14.4','SMART MOTION POLISH','Temporizador centrado, animaciones visibles y prueba desde Perfil.'],['2.9.14.3','SMART SAVE FIX','Guardado independiente de los logros y protección ante errores de historial.'],['2.9.14.2','SMART SESSION FIX','Fecha real al finalizar, corrección manual de fechas y recuperación de los indicadores animados.'],['2.9.14.1','SMART DASHBOARD FIX','Contador semanal actualizado desde el historial activo y archivado, sin duplicar sesiones.'],['2.9.14','SMART MOTION EXPERIENCE','Bienvenida, panel dinámico, temporizador circular, nutrición animada, celebraciones y tres modos de movimiento.'],['2.9.13.3','SMART STRENGTH ACHIEVEMENTS','Logros de carga por ejercicio, siete colores y celebración al finalizar la sesión.'],['2.9.13.2','SMART LIBRARY FIX','Ficha unificada: pestañas y mapa compatibles con vídeos integrados y externos. Historial conservado.'],['2.9.13.1','SMART EXERCISE LINK','Lectura de historial anterior por planificación compatible, alias inequívocos y pestañas compactas.'],['2.9.13','SMART PERFORMANCE','Ficha por ejercicio, mapa muscular orientativo, progresión, rangos e historial identificado.'],['2.9.12.12','SMART VIDEO FIX','Demostraciones seleccionadas para los 34 ejercicios en casa, enlaces alternativos y acceso directo sin búsqueda automática.'],['2.9.12.11','SMART HOME TRAINING','Ejercicios en casa con gomas, mancuernas y peso corporal; técnica y demostraciones externas.'],['2.9.12.10','SMART REVIEW ALERTS','Avisos privados de revisiones recibidas y pendientes de valorar.'],['2.9.12.9','SMART BODY REVIEW','Envío directo de fotos por fecha y galería privada del entrenador.'],['2.9.12.7','INSTALL ASSIST','Guía de instalación desde Inicio y Perfil, adaptada al navegador.'],['2.9.12.6','COACH CONTROL & SMART CHECK-IN','Seguimiento de clientes y revisiones voluntarias semanales o quincenales.'],['2.9.12.5','SMART START','Arranque protegido, reintento de conexión y consultas de planificación en paralelo.'],['2.9.12.4','USER MANAGEMENT','Gestión de cuentas e invitaciones directas.'],['2.9.12.3','COACH REMINDERS','Programación semanal de revisiones.'],['2.9.12.2','EASY BACK','Botón Atrás visible, navegación interna y regreso seguro desde el editor.'],['2.9.11.1','SMART FOOD SCAN','Escaneo con acciones directas, ración, biblioteca privada y etiqueta manual.'],['2.9.11','FINAL POLISH','Interfaz móvil, imágenes sin pérdida, avisos y actualización de la caché.'],['2.9.10','SECURITY & STABILITY','Centro de privacidad, exportación local y solicitudes de derechos.'],['2.9.9.1','TRAINING LIBRARY','Biblioteca de ejercicios dentro de Entrenamiento; Inicio más limpio.'],['2.9.9','WEEKLY REPORT','Resumen privado de entrenamiento, nutrición, Recovery y evolución física con comparación semanal.'],['2.9.8.5','FIRST EXPERIENCE','Guía primero, ficha personal en cinco preguntas y envío voluntario al entrenador.'],['2.9.8.4','GOOGLE REDIRECT FIX','Dirección de acceso, recuperación e invitaciones actualizada.'],['2.9.8.3','GOOGLE ACCESS','Acceso con Google y bienvenida para nuevos usuarios.'],['2.9.8.2','GUIDE REPLAY','Guía de bienvenida de cinco pasos desde Perfil, actualizada con nutrición y opiniones.'],['2.9.8.1','PROFILE FEEDBACK','Opiniones integradas en un desplegable de Perfil.'],['2.9.8','USER FEEDBACK','Valoraciones, sugerencias y errores desde Perfil. Gestión de opiniones en Coach Center.'],['2.9.7.7','HOME ART','Nuevos fondos motivacionales y rotación de frases estoicas.'],['2.9.7.6','NUTRITION PLANNER','Calculadora de calorías y creación de menús propios.'],['2.9.7.5','NOTIFICATION CENTER','Centro de avisos rediseñado.'],['2.9.7','SMART GUIDE','Bienvenida y guía para nuevos usuarios.'],['2.9.5','TRAINING HUB','Plantillas de rutinas, creación propia y solicitudes al entrenador.']].map(([v,t,m])=>`<article class="ffUF-row"><small>V${v}</small><b>${t}</b><p>${m}</p></article>`).join('')}
 function ffUFProfile(){let host=q('app');if(!host||q('ffUF-profile'))return;let p=document.createElement('article');p.id='ffUF-profile';p.className='ffUF-panel';p.innerHTML='<small class="ff-kicker">FRANXFITNESS COMMUNITY</small><p>Tu opinión forma parte de nuestra evolución.</p>'+[['rating','Valorar la aplicación','Del 1 al 5'],['suggestion','Proponer una mejora','Comparte tus ideas'],['bug','Comunicar un error','Describe el fallo y añade una captura'],['history','Mis envíos','Consulta su estado'],['news','Novedades','Últimas actualizaciones']].map(([k,t,m])=>`<button type="button" data-uf="${k}" class="ffUF-link"><span aria-hidden="true">${ffUFIcon(k)}</span><span><b>${t}</b><small>${m}</small></span><i aria-hidden="true">›</i></button>`).join('');let anchor=q('cc-share')?.closest('details.lux-accordion');if(!anchor||!host.contains(anchor))anchor=host.querySelector('.ff238-watch')?.closest('details.lux-accordion');if(!anchor)anchor=host.querySelector('details.lux-accordion:last-of-type');if(anchor)anchor.after(p);else host.append(p);let group=luxGroup(p,'Ayúdanos a mejorar','Valoraciones, sugerencias y errores','feedback',false);group.id='ffUF-profile-menu';p.querySelectorAll('[data-uf]').forEach(b=>b.onclick=()=>{let k=b.dataset.uf;if(k==='news')ffUFNews();else if(k==='history')ffUFHistory();else ffUFForm(k)})}
 let ffUFPolling=false;
 async function ffUFPoll(){if(ffUFPolling||!coachApproved||!user||!cloud||document.hidden||navigator.onLine===false||document.body.classList.contains('ff-gated'))return;let uid=user.id;ffUFPolling=true;try{let rows=await callData(cloud.from('ff_app_feedback').select('id,kind').eq('coach_id',uid).eq('status','pending').order('created_at',{ascending:false}).limit(100));if(user?.id!==uid||!coachApproved)return;for(let r of rows||[])ntAdd('app-feedback-'+r.id,'Nueva opinión de la app',ffUFLabels[r.kind]+' recibida. Consulta el Coach Center.','cloudcoach')}catch(_){}finally{ffUFPolling=false}}
