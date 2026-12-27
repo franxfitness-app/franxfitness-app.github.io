@@ -1,4 +1,4 @@
-const CACHE='franx-pwa-v2.9.86-evolution';
+const CACHE='franx-pwa-v2.9.87-miami24';
 const AUTH_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 const FILES=['./index.html','./manifest.json','./connect-config.js','./icon-192.png','./icon-512.png'];
 const shell=new URL('./index.html',self.registration.scope).href;
