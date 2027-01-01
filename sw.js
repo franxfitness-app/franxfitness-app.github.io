@@ -1,4 +1,4 @@
-const CACHE='franx-pwa-v2.9.105-coach-mesocycle';
+const CACHE='franx-pwa-v2.9.106-miami-coach';
 const AUTH_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 const FILES=['./index.html','./manifest.json','./connect-config.js','./icon-192.png','./icon-512.png'];
 const shell=new URL('./index.html',self.registration.scope).href;
